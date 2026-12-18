@@ -107,6 +107,7 @@
   .hero-fact span{font-size:12.5px;color:var(--on-dark-mute);}
   .hero-place{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font-size:13px;color:var(--on-dark-mute);}
   .hero-place .ico{width:16px;height:16px;color:var(--blue);}
+  a.hero-place:hover{color:#fff;}
 
   /* ---------- SEÇÕES ---------- */
   section{padding:96px 0;}
@@ -353,6 +354,35 @@
   @keyframes come-alive{to{opacity:1;transform:scale(1);}}
   @keyframes bp-out{to{opacity:0;visibility:hidden;}}
 
+  /* ---------- NOSSA LOJA (MAPA) ---------- */
+  .visit{background:var(--graphite);color:#fff;position:relative;overflow:hidden;}
+  .visit::before{content:'';position:absolute;right:-10%;bottom:-40%;width:70%;height:90%;background:radial-gradient(closest-side, rgba(3,172,239,.16), transparent);pointer-events:none;}
+  .visit-grid{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:20px;}
+  .eyebrow::before{content:'';width:32px;height:1.5px;background:currentColor;}
+  .visit h2{font-size:clamp(34px,4.6vw,58px);line-height:1.02;letter-spacing:-.03em;font-weight:700;margin-bottom:20px;}
+  .visit .intro{color:var(--on-dark-soft);font-size:17px;line-height:1.6;max-width:28em;margin-bottom:32px;}
+  .addr-card{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--graphite-line);margin-bottom:28px;}
+  .addr-card .ic{width:48px;height:48px;border-radius:13px;background:rgba(3,172,239,.14);color:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .addr-card .ic .ico{width:22px;height:22px;}
+  .addr-card address{font-style:normal;flex:1;min-width:0;}
+  .addr-card b{display:block;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.3;margin-bottom:4px;}
+  .addr-card span{display:block;font-size:15px;color:var(--on-dark-soft);}
+  .addr-card .cep{color:var(--on-dark-mute);font-variant-numeric:tabular-nums;}
+  .copy-btn{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:8px 12px;border-radius:9px;border:1px solid var(--graphite-line);background:transparent;color:var(--on-dark-soft);font:600 13px/1 Inter,sans-serif;cursor:pointer;transition:border-color .2s,color .2s;}
+  .copy-btn:hover{border-color:var(--blue);color:#fff;}
+  .copy-btn .ico{width:15px;height:15px;}
+  .copy-btn .i-ok{display:none;color:var(--wa);}
+  .copy-btn.done .i-ok{display:block;}
+  .copy-btn.done .i-cp{display:none;}
+  .visit-ctas{display:flex;gap:12px;flex-wrap:wrap;}
+  .map-card{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--graphite-line);background:#0B0D11;aspect-ratio:4/3;box-shadow:0 40px 90px -40px rgba(3,172,239,.45);}
+  .map-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.75) brightness(.95) contrast(.95);}
+  .map-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--on-dark-mute);font-size:14px;background:
+      linear-gradient(rgba(3,172,239,.06) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, rgba(3,172,239,.06) 1px, transparent 1px) 0 0/40px 40px;}
+  .map-ph .ico{width:30px;height:30px;color:var(--blue);}
+
   /* ---------- FOTOS TEMÁTICAS ---------- */
   .tile.paint{color:#fff;justify-content:space-between;}
   .tile.paint::after{background:linear-gradient(180deg, rgba(16,18,22,.25) 0%, rgba(16,18,22,0) 35%, rgba(16,18,22,.85) 100%);}
@@ -442,6 +472,9 @@
     .why-grid,.faq-grid{grid-template-columns:1fr;gap:40px;}
   }
   @media (max-width:900px){
+    .visit-grid{grid-template-columns:1fr;gap:36px;}
+    .map-card{aspect-ratio:1/1;}
+    .visit-ctas .btn{flex:1 1 100%;}
     .hero-inner{min-height:calc(100svh - 61px - 14px);padding-top:48px;padding-bottom:88px;align-items:flex-end;}
     .hero-media::after{background:linear-gradient(0deg, rgba(16,18,22,.96) 0%, rgba(16,18,22,.86) 55%, rgba(16,18,22,.45) 100%);}
     .blueprint{right:50%;transform:translateX(50%);bottom:auto;top:6%;width:min(86%,520px);opacity:.9;}
@@ -509,6 +542,9 @@
     <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
     <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M10 20v-6h4v6"/></symbol>
   </defs>
 </svg>
@@ -593,7 +629,7 @@
           <div class="hero-fact"><b data-count>7</b><span>serviços especializados</span></div>
           <div class="hero-fact"><b data-count>100%</b><span>retirada e entrega</span></div>
         </div>
-        <div class="hero-place"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Loja física em Vila Matilde, São Paulo</div>
+        <a class="hero-place" href="#visite"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Loja física em Vila Matilde, São Paulo · ver no mapa</a>
       </div>
     </div>
     <button class="video-toggle" type="button" aria-pressed="false" aria-label="Pausar vídeo de fundo">
@@ -801,6 +837,34 @@
     </div>
   </section>
 
+  <!-- ============ NOSSA LOJA / MAPA ============ -->
+  <section id="visite" class="visit" aria-labelledby="visit-title">
+    <div class="wrap visit-grid">
+      <div class="visit-copy reveal">
+        <span class="eyebrow">Nossa loja</span>
+        <h2 id="visit-title">Venha conhecer a Podium.</h2>
+        <p class="intro">Veja as bikes de perto, tire suas dúvidas com quem entende e saia pedalando com tudo ajustado.</p>
+        <div class="addr-card">
+          <div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></div>
+          <address>
+            <b>Av. Dr. Bernardino Brito Fonseca de Carvalho, 431</b>
+            <span>Vila Matilde, São Paulo - SP</span>
+            <span class="cep">CEP 03535-000</span>
+            <button class="copy-btn" type="button" data-copy="Av. Dr. Bernardino Brito Fonseca de Carvalho, 431 - Vila Matilde, São Paulo - SP, 03535-000"><svg class="ico i-cp" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ico i-ok" aria-hidden="true"><use href="#i-check"/></svg><span class="lbl">Copiar endereço</span></button>
+          </address>
+        </div>
+        <div class="visit-ctas">
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Podium%20Bikes%2C%20Av.%20Dr.%20Bernardino%20Brito%20Fonseca%20de%20Carvalho%2C%20431%20-%20Vila%20Matilde%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2003535-000" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-nav"/></svg> Como chegar</a>
+          <a class="btn btn-ghost-dark" data-wa="Olá, Podium Bikes! Quero combinar uma visita à loja." href="https://wa.me/5511918624069" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg> Combinar a visita</a>
+        </div>
+      </div>
+      <div class="map-card reveal" style="--d:120ms">
+        <div class="map-ph" aria-hidden="true"><svg class="ico"><use href="#i-pin"/></svg>Carregando mapa…</div>
+        <iframe title="Mapa: Podium Bikes, Av. Dr. Bernardino Brito Fonseca de Carvalho, 431, Vila Matilde" data-src="https://www.google.com/maps?q=Podium%20Bikes%2C%20Av.%20Dr.%20Bernardino%20Brito%20Fonseca%20de%20Carvalho%2C%20431%20-%20Vila%20Matilde%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2003535-000&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CONTATO / ORÇAMENTO ============ -->
   <section id="contato" class="contact-section">
     <div class="wrap">
@@ -837,7 +901,7 @@
         <div class="contact-side reveal" style="--d:100ms">
           <a class="info-row" data-wa="Olá, Podium Bikes! Vim pelo site e gostaria de atendimento." href="https://wa.me/5511918624069" target="_blank" rel="noopener"><div class="ic"><svg class="ic-wa" style="width:20px;height:20px" aria-hidden="true"><use href="#i-wa"/></svg></div><div><b>WhatsApp</b><span>(11) 91862-4069</span></div></a>
           <a class="info-row" href="https://www.instagram.com/podiumbikesvilamatilde/" target="_blank" rel="noopener"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></div><div><b>Instagram</b><span>@podiumbikesvilamatilde</span></div></a>
-          <div class="info-row"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg></div><div><b>Loja física em Vila Matilde</b><span>São Paulo · SP</span></div></div>
+          <div class="info-row"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg></div><div><b>Av. Dr. Bernardino Brito Fonseca de Carvalho, 431</b><span>Vila Matilde, São Paulo · SP</span></div></div>
           <div class="steps">
             <b class="t">Como funciona</b>
             <ol>
@@ -1043,6 +1107,26 @@
     if(!userPaused) v.preload = 'auto';
     sync();
   })();
+
+  // Mapa da loja: só carrega o Google Maps quando a seção se aproxima
+  (function(){
+    var f = document.querySelector('.map-card iframe'); if(!f) return;
+    function load(){ if(!f.src){ f.src = f.getAttribute('data-src'); } }
+    if(!('IntersectionObserver' in window)) return load();
+    var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ load(); io.disconnect(); } }, {rootMargin:'400px 0px'});
+    io.observe(f);
+  })();
+
+  // Copiar endereço
+  document.querySelectorAll('.copy-btn').forEach(function(b){
+    var lbl = b.querySelector('.lbl'), base = lbl.textContent;
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-copy');
+      var ok = function(){ b.classList.add('done'); lbl.textContent = 'Endereço copiado'; setTimeout(function(){ b.classList.remove('done'); lbl.textContent = base; }, 2200); };
+      var legacy = function(){ var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ if(document.execCommand('copy')) ok(); }catch(e){} ta.remove(); };
+      if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(ok, legacy); } else legacy();
+    });
+  });
 
   // Dentes da engrenagem do hero
   (function(){
