@@ -94,7 +94,6 @@
   /* ---------- HERO ---------- */
   .hero{position:relative;padding:72px 0 0;overflow:hidden;background:var(--graphite);color:#fff;}
   .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(720px 480px at 82% 12%, var(--blue-glow), transparent 68%);pointer-events:none;}
-  .gear{position:absolute;right:-150px;top:-80px;width:640px;height:640px;opacity:.12;animation:spin 120s linear infinite;pointer-events:none;}
   @keyframes spin{to{transform:rotate(360deg);}}
   .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center;padding-bottom:72px;min-height:calc(100svh - 61px - 72px - 14px);}
   .hero h1{font-size:clamp(34px,5.2vw,60px);line-height:1.04;font-weight:700;letter-spacing:-.025em;margin-bottom:22px;}
@@ -108,14 +107,6 @@
   .hero-fact span{font-size:12.5px;color:var(--on-dark-mute);}
   .hero-place{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font-size:13px;color:var(--on-dark-mute);}
   .hero-place .ico{width:16px;height:16px;color:var(--blue);}
-  .hero-photo{position:relative;}
-  .hero-photo .frame{border-radius:22px;overflow:hidden;border:1px solid #262A32;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);}
-  .hero-photo .frame img{aspect-ratio:16/12;object-fit:cover;object-position:center 35%;width:100%;}
-  .float-badge{position:absolute;left:-18px;bottom:-18px;background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px 14px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 24px 48px -18px rgba(0,0,0,.45);transition:transform .25s var(--ease-out);}
-  .float-badge:hover{transform:translateY(-3px);}
-  .float-badge .dot{width:40px;height:40px;border-radius:11px;background:var(--blue-tint);color:var(--blue-deep);display:flex;align-items:center;justify-content:center;}
-  .float-badge b{display:block;font-size:13.5px;}
-  .float-badge span{font-size:12px;color:var(--ink-soft);}
 
   /* ---------- SEÇÕES ---------- */
   section{padding:96px 0;}
@@ -307,6 +298,61 @@
   .wa-float.hide{opacity:0;pointer-events:none;transform:scale(.8);}
   .ic-wa{width:18px;height:18px;fill:currentColor;}
 
+  /* ---------- HERO COM VÍDEO ---------- */
+  .hero{padding:0;isolation:isolate;}
+  .hero::before{display:none;}
+  .hero-media{position:absolute;inset:0;z-index:-1;background:
+      linear-gradient(rgba(3,172,239,.06) 1px, transparent 1px) 0 0/48px 48px,
+      linear-gradient(90deg, rgba(3,172,239,.06) 1px, transparent 1px) 0 0/48px 48px,
+      #0B0D11;}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;}
+  .hero-media::after{content:'';position:absolute;inset:0;background:
+      linear-gradient(90deg, rgba(16,18,22,.94) 0%, rgba(16,18,22,.82) 34%, rgba(16,18,22,.35) 68%, rgba(16,18,22,.2) 100%),
+      linear-gradient(0deg, rgba(16,18,22,.9) 0%, rgba(16,18,22,0) 30%);}
+  .hero-inner{position:relative;min-height:calc(100svh - 61px - 14px);display:flex;align-items:center;padding-top:72px;padding-bottom:72px;}
+  .hero-copy{max-width:600px;}
+  .hero h1{font-size:clamp(38px,5.6vw,72px);}
+  .hero .lead{color:#C9CED6;}
+  .hero-ctas{margin-bottom:18px;}
+  .build-link{display:flex;align-items:center;gap:14px;max-width:430px;padding:12px 16px 12px 12px;margin-bottom:34px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);transition:background .2s, border-color .2s, transform .25s var(--ease-out);}
+  .build-link:hover{background:rgba(3,172,239,.14);border-color:rgba(3,172,239,.6);transform:translateX(3px);}
+  .build-link .bl-ic{width:42px;height:42px;border-radius:11px;background:var(--blue);color:#06131A;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .build-link .bl-txt{flex:1;min-width:0;}
+  .build-link b{display:block;font-size:15px;color:#fff;}
+  .build-link .bl-txt span{display:block;font-size:13px;color:var(--on-dark-soft);}
+  .build-link .bl-go{width:18px;height:18px;color:var(--blue);transition:transform .25s var(--ease-out);}
+  .build-link:hover .bl-go{transform:translateX(4px);}
+  .hero-facts{border-top-color:rgba(255,255,255,.14);}
+  .hero-fact{border-right-color:rgba(255,255,255,.14);}
+  .video-toggle{position:absolute;right:28px;top:24px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(16,18,22,.45);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s, border-color .2s;}
+  .video-toggle:hover{background:rgba(3,172,239,.25);border-color:var(--blue);}
+  .video-toggle .ico{width:18px;height:18px;}
+  .video-toggle .i-play{display:none;}
+  .video-toggle[aria-pressed="true"] .i-pause{display:none;}
+  .video-toggle[aria-pressed="true"] .i-play{display:block;}
+  html:not(.js) .video-toggle{display:none;}
+
+  /* Abertura: a bike é desenhada em traço e o vídeo "ganha vida" por trás */
+  .blueprint{position:absolute;right:4%;bottom:8%;width:min(52%,760px);height:auto;aspect-ratio:1402/1051;pointer-events:none;display:none;}
+  .blueprint *{fill:none;stroke:#03ACEF;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+  .blueprint text{fill:#03ACEF;stroke:none;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;letter-spacing:.12em;opacity:0;animation:fade-in .6s .5s ease forwards;}
+  .blueprint .bp-dim *{stroke-width:1.2;}
+  .blueprint .spin line{stroke-width:1;opacity:.75;}
+  html.js .blueprint{display:block;filter:drop-shadow(0 0 8px rgba(3,172,239,.6));animation:bp-out 1s 1.7s ease forwards;}
+  html.js .blueprint .d{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--ease-out) forwards;animation-delay:var(--t,0s);}
+  html.js .blueprint .spin{opacity:0;transform-box:view-box;animation:spokes-in .4s .55s ease forwards, coast 2.2s .55s cubic-bezier(.2,.6,.2,1) both;}
+  html.js .blueprint .spin-r{transform-origin:305px 815px;}
+  html.js .blueprint .spin-f{transform-origin:1040px 815px;}
+  html.js .hero-video{opacity:0;transform:scale(1.08);animation:come-alive 1.6s 1.35s var(--ease-out) forwards;}
+  html.js .build-link{opacity:0;animation:fade-up .8s .5s var(--ease-out) forwards;}
+  html.js .video-toggle{opacity:0;animation:fade-in .6s 2.4s ease forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes fade-in{to{opacity:1;}}
+  @keyframes spokes-in{to{opacity:1;}}
+  @keyframes coast{from{transform:rotate(-320deg);}to{transform:rotate(0);}}
+  @keyframes come-alive{to{opacity:1;transform:scale(1);}}
+  @keyframes bp-out{to{opacity:0;visibility:hidden;}}
+
   /* ---------- FOTOS TEMÁTICAS ---------- */
   .tile.paint{color:#fff;justify-content:space-between;}
   .tile.paint::after{background:linear-gradient(180deg, rgba(16,18,22,.25) 0%, rgba(16,18,22,0) 35%, rgba(16,18,22,.85) 100%);}
@@ -333,37 +379,6 @@
   html.js .hero-facts{animation-delay:.55s;}
   html.js .hero-place{animation-delay:.65s;}
   @keyframes fade-up{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
-  /* Hero: a bike é desenhada em traço (prancheta) e a foto real se revela a partir da coroa */
-  .hero-photo .frame{position:relative;aspect-ratio:1402/1051;background:
-      linear-gradient(rgba(3,172,239,.07) 1px, transparent 1px) 0 0/44px 44px,
-      linear-gradient(90deg, rgba(3,172,239,.07) 1px, transparent 1px) 0 0/44px 44px,
-      #0B0D11;}
-  .hero-photo .frame img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-position:center;}
-  .blueprint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;}
-  .blueprint *{fill:none;stroke:#03ACEF;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;}
-  .blueprint text{fill:#03ACEF;stroke:none;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;letter-spacing:.12em;opacity:0;animation:fade-in .6s .5s ease forwards;}
-  .blueprint .bp-dim *{stroke-width:1.2;}
-  .blueprint .spin line{stroke-width:1;opacity:.75;}
-  html.js .blueprint{display:block;filter:drop-shadow(0 0 6px rgba(3,172,239,.55));animation:bp-out .9s 2.05s ease forwards;}
-  html.js .blueprint .d{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--ease-out) forwards;animation-delay:var(--t,0s);}
-  html.js .blueprint .spin{opacity:0;transform-box:view-box;animation:spokes-in .4s .55s ease forwards, coast 2.2s .55s cubic-bezier(.2,.6,.2,1) both;}
-  html.js .blueprint .spin-r{transform-origin:305px 815px;}
-  html.js .blueprint .spin-f{transform-origin:1040px 815px;}
-  html.js .hero-photo .frame img{clip-path:circle(0% at 41.2% 81.4%);animation:to-real 1.25s 1.45s cubic-bezier(.7,0,.2,1) forwards;}
-  html.js .hero-photo .frame::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%);transform:translateX(-110%);animation:sweep 1.1s 2.45s var(--ease-out) forwards;}
-  @keyframes draw{to{stroke-dashoffset:0;}}
-  @keyframes fade-in{to{opacity:1;}}
-  @keyframes spokes-in{to{opacity:1;}}
-  @keyframes coast{from{transform:rotate(-320deg);}to{transform:rotate(0);}}
-  @keyframes to-real{to{clip-path:circle(140% at 41.2% 81.4%);}}
-  @keyframes bp-out{to{opacity:0;visibility:hidden;}}
-  @keyframes sweep{to{transform:translateX(110%);}}
-  html.js .float-badge{opacity:0;animation:badge-in .7s 2.5s var(--ease-out) forwards;}
-  /* A sequência só começa quando a imagem está na tela (no celular ela fica abaixo do texto) */
-  html.js .hero-photo:not(.play) .frame *, html.js .hero-photo:not(.play) .frame::after, html.js .hero-photo:not(.play) .float-badge{animation-play-state:paused !important;}
-  @keyframes badge-in{from{opacity:0;transform:translateY(16px) scale(.96);}to{opacity:1;transform:none;}}
-  /* Engrenagem: gira com a rolagem (como pedalar); a animação contínua só sem JS */
-  html.js .gear{animation:none;will-change:transform;}
 
   /* Faixa em movimento */
   .ticker{background:var(--blue);color:#06131A;overflow:hidden;padding:16px 0;border-bottom:1px solid rgba(6,19,26,.15);}
@@ -411,9 +426,9 @@
 
   @media (prefers-reduced-motion:reduce){
     html.js .h-reveal .ln > span{transform:none;}
-    html.js .hero-photo .frame img{clip-path:none;}
-    html.js .blueprint, html.js .hero-photo .frame::after{display:none;}
-    html.js .hero .lead, html.js .hero-ctas, html.js .hero-facts, html.js .hero-place, html.js .float-badge{opacity:1;}
+    html.js .blueprint{display:none;}
+    html.js .hero-video{opacity:1;transform:none;}
+    html.js .hero .lead, html.js .hero-ctas, html.js .build-link, html.js .hero-facts, html.js .hero-place{opacity:1;}
     .ticker-track{animation:none;flex-wrap:wrap;}
     .ticker-row + .ticker-row{display:none;}
     html.js .tile.reveal, html.js .cat-card.reveal, html.js .prod-card.reveal, html.js .mosaic.reveal figure{clip-path:none;}
@@ -427,9 +442,12 @@
     .why-grid,.faq-grid{grid-template-columns:1fr;gap:40px;}
   }
   @media (max-width:900px){
+    .hero-inner{min-height:calc(100svh - 61px - 14px);padding-top:48px;padding-bottom:88px;align-items:flex-end;}
+    .hero-media::after{background:linear-gradient(0deg, rgba(16,18,22,.96) 0%, rgba(16,18,22,.86) 55%, rgba(16,18,22,.45) 100%);}
+    .blueprint{right:50%;transform:translateX(50%);bottom:auto;top:6%;width:min(86%,520px);opacity:.9;}
+    .video-toggle{right:18px;top:16px;}
     section{padding:72px 0;}
     .hero{padding-top:44px;}
-    .hero-grid{grid-template-columns:1fr;gap:44px;padding-bottom:56px;min-height:0;}
     .menu-btn{display:inline-flex;}
     .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px 16px;box-shadow:0 20px 30px -20px rgba(0,0,0,.25);}
     .nav-links.open{display:flex;}
@@ -465,7 +483,6 @@
     .hero-fact{padding-right:14px;margin-right:14px;}
     .hero-fact b{font-size:21px;}
     .hero-fact span{font-size:12px;}
-    .float-badge{left:12px;bottom:-16px;}
     .hero-ctas .btn{flex:1 1 100%;}
     .tile.delivery .btn{width:100%;}
   }
@@ -490,6 +507,8 @@
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
     <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M10 20v-6h4v6"/></symbol>
   </defs>
 </svg>
@@ -517,33 +536,13 @@
 <main id="top">
 
   <!-- ============ HERO ============ -->
-  <section class="hero">
-    <svg class="gear" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-      <g fill="none" stroke="#03ACEF" stroke-width="6">
-        <circle cx="100" cy="100" r="62"/>
-        <circle cx="100" cy="100" r="14" fill="#03ACEF" stroke="none"/>
-        <g id="teeth"></g>
-      </g>
-    </svg>
-    <div class="wrap hero-grid">
-      <div>
-        <h1 class="h-reveal"><span class="ln"><span>Sua bike, do jeito</span></span><span class="ln"><span>que <em>você pedala</em>.</span></span></h1>
-        <p class="lead">Venda, manutenção, montagem sob medida e pintura personalizada. Retiramos e entregamos sua bike sem você sair de casa.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#catalogo">Ver bikes e peças <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost-dark" data-wa="Olá, Podium Bikes! Gostaria de pedir um orçamento." href="https://wa.me/5511918624069" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg> Pedir orçamento</a>
-        </div>
-        <div class="hero-facts">
-          <div class="hero-fact"><b data-count>+500</b><span>bikes entregues</span></div>
-          <div class="hero-fact"><b data-count>7</b><span>serviços especializados</span></div>
-          <div class="hero-fact"><b data-count>100%</b><span>retirada e entrega</span></div>
-        </div>
-        <div class="hero-place"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Loja física em Vila Matilde, São Paulo</div>
-      </div>
-      <div class="hero-photo">
-        <div class="frame">
-          <img src="img/02-mountain-bike-south-podium-bikes-em-estu.jpg" alt="Mountain bike South Podium Bikes em estúdio" width="1402" height="1051" fetchpriority="high">
-          <svg class="blueprint" viewBox="0 0 1402 1051" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <section class="hero" id="hero">
+    <div class="hero-media" aria-hidden="true">
+      <video class="hero-video" muted loop playsinline preload="metadata" poster="video/hero-mtb-poster.jpg">
+        <source src="video/hero-mtb-540.mp4" type="video/mp4" media="(max-width: 768px)">
+        <source src="video/hero-mtb-720.mp4" type="video/mp4">
+      </video>
+      <svg class="blueprint" viewBox="0 0 1402 1051" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
             <g class="bp-dim">
               <path class="d" style="--t:.05s" pathLength="1" d="M70 1000H1280"/>
               <path class="d" style="--t:.1s" pathLength="1" d="M305 1000v-20M1040 1000v-20"/>
@@ -575,13 +574,31 @@
               <path class="d" style="--t:1.02s" pathLength="1" d="M578 855L700 866M680 866H730"/>
             </g>
           </svg>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1 class="h-reveal"><span class="ln"><span>Sua bike, do jeito</span></span><span class="ln"><span>que <em>você pedala</em>.</span></span></h1>
+        <p class="lead">Venda, manutenção, montagem sob medida e pintura personalizada. Retiramos e entregamos sua bike sem você sair de casa.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#catalogo">Ver bikes e peças <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost-dark" data-wa="Olá, Podium Bikes! Gostaria de pedir um orçamento." href="https://wa.me/5511918624069" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg> Pedir orçamento</a>
         </div>
-        <a class="float-badge" href="#servicos">
-          <div class="dot"><svg class="ico" aria-hidden="true"><use href="#i-tools"/></svg></div>
-          <div><b>Monte sua bike</b><span>peça por peça, do seu jeito</span></div>
+        <a class="build-link" data-wa="Olá, Podium Bikes! Quero montar uma bike sob medida." href="https://wa.me/5511918624069" target="_blank" rel="noopener">
+          <span class="bl-ic"><svg class="ico" aria-hidden="true"><use href="#i-tools"/></svg></span>
+          <span class="bl-txt"><b>Monte sua bike do zero</b><span>Você escolhe cada peça, a gente monta e ajusta.</span></span>
+          <svg class="ico bl-go" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
+        <div class="hero-facts">
+          <div class="hero-fact"><b data-count>+500</b><span>bikes entregues</span></div>
+          <div class="hero-fact"><b data-count>7</b><span>serviços especializados</span></div>
+          <div class="hero-fact"><b data-count>100%</b><span>retirada e entrega</span></div>
+        </div>
+        <div class="hero-place"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Loja física em Vila Matilde, São Paulo</div>
       </div>
     </div>
+    <button class="video-toggle" type="button" aria-pressed="false" aria-label="Pausar vídeo de fundo">
+      <svg class="ico i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="ico i-play" aria-hidden="true"><use href="#i-play"/></svg>
+    </button>
     <div class="chain-strip on-dark"></div>
   </section>
 
@@ -989,7 +1006,7 @@
       var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
       bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
       if(!reduce){
-        if(y < innerHeight * 1.2) gear.style.transform = 'rotate(' + (y * 0.25) + 'deg)';
+        if(gear && y < innerHeight * 1.2) gear.style.transform = 'rotate(' + (y * 0.25) + 'deg)';
         chains.forEach(function(c){ c.style.backgroundPositionX = (y * 0.6) + 'px'; });
       }
       ticking = false;
@@ -1007,12 +1024,24 @@
     document.addEventListener('visibilitychange', sync);
   })();
 
-  // Abertura do hero: dispara quando a imagem entra na tela
+  // Vídeo de fundo do hero: toca só visível, respeita economia de dados e movimento reduzido, com botão de pausa
   (function(){
-    var p = document.querySelector(".hero-photo"); if(!p) return;
-    if(!("IntersectionObserver" in window)){ p.classList.add("play"); return; }
-    var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ p.classList.add("play"); io.disconnect(); } }, {threshold:0.35});
-    io.observe(p);
+    var v = document.querySelector('.hero-video'), btn = document.querySelector('.video-toggle'), hero = document.getElementById('hero');
+    if(!v) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var saveData = navigator.connection && navigator.connection.saveData;
+    var userPaused = reduce || saveData, visible = true;
+    function sync(){
+      if(!userPaused && visible && !document.hidden){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+      else v.pause();
+      btn.setAttribute('aria-pressed', userPaused);
+      btn.setAttribute('aria-label', userPaused ? 'Reproduzir vídeo de fundo' : 'Pausar vídeo de fundo');
+    }
+    btn.addEventListener('click', function(){ userPaused = !userPaused; sync(); });
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){ visible = e[0].isIntersecting; sync(); }, {threshold:0.1}).observe(hero);
+    document.addEventListener('visibilitychange', sync);
+    if(!userPaused) v.preload = 'auto';
+    sync();
   })();
 
   // Dentes da engrenagem do hero
